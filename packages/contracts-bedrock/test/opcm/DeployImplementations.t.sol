@@ -125,6 +125,10 @@ contract DeployImplementations_Test is Test {
             _disputeGameFinalityDelaySeconds,
             StandardConstants.MIPS_VERSION, // mipsVersion
             false,
+            73,
+            30,
+            10800,
+            302400,
             superchainConfigProxy,
             protocolVersionsProxy,
             superchainProxyAdmin,
@@ -333,6 +337,10 @@ contract DeployImplementations_Test is Test {
             disputeGameFinalityDelaySeconds,
             StandardConstants.MIPS_VERSION, // mipsVersion
             false,
+            73,
+            30,
+            10800,
+            302400,
             superchainConfigProxy,
             protocolVersionsProxy,
             superchainProxyAdmin,
