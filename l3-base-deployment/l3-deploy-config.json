@@ -1,0 +1,114 @@
+{
+  "l1ChainID": 84532,
+  "l1StartingBlockTag": "latest",
+  "l1RpcUrl": "https://sepolia.base.org",
+  "l2ChainID": 90210,
+  "l2BlockTime": 2,
+  "maxSequencerDrift": 600,
+  "sequencerWindowSize": 3600,
+  "channelTimeout": 300,
+  "customGasTokenAddress": "0x0000000000000000000000000000000000000000",
+  
+  "p2pSequencerAddress": "NEEDS_GENERATION",
+  "batchInboxAddress": "0x42000000000000000000000000000000000090ff",
+  "batchSenderAddress": "NEEDS_GENERATION",
+  
+  "l2OutputOracleSubmissionInterval": 120,
+  "l2OutputOracleStartingBlockNumber": 0,
+  "l2OutputOracleStartingTimestamp": -1,
+  "l2OutputOracleProposer": "NEEDS_GENERATION",
+  "l2OutputOracleChallenger": "NEEDS_GENERATION",
+  
+  "l1BlockTime": 2,
+  "l1GenesisBlockNonce": "0x0",
+  "l1GenesisBlockGasLimit": "0x1c9c380",
+  "l1GenesisBlockDifficulty": "0x1",
+  
+  "finalSystemOwner": "NEEDS_GENERATION",
+  "superchainConfigGuardian": "NEEDS_GENERATION",
+  "finalizationPeriodSeconds": 12,
+  
+  "l1GenesisBlockMixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "l1GenesisBlockCoinbase": "0x0000000000000000000000000000000000000000",
+  "l1GenesisBlockNumber": "0x0",
+  "l1GenesisBlockGasUsed": "0x0",
+  "l1GenesisBlockParentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "l1GenesisBlockTimestamp": "0x0",
+  "l1GenesisBlockBaseFeePerGas": "0x3b9aca00",
+  
+  "l2GenesisBlockNonce": "0x0",
+  "l2GenesisBlockGasLimit": "0x1c9c380",
+  "l2GenesisBlockDifficulty": "0x1",
+  "l2GenesisBlockMixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "l2GenesisBlockNumber": "0x0",
+  "l2GenesisBlockGasUsed": "0x0",
+  "l2GenesisBlockParentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "l2GenesisBlockBaseFeePerGas": "0x3b9aca00",
+  
+  "baseFeeVaultRecipient": "0x4200000000000000000000000000000000090f5",
+  "l1FeeVaultRecipient": "0x4200000000000000000000000000000000090f6",
+  "sequencerFeeVaultRecipient": "0x4200000000000000000000000000000000090f7",
+  "baseFeeVaultMinimumWithdrawalAmount": "0x8ac7230489e80000",
+  "l1FeeVaultMinimumWithdrawalAmount": "0x8ac7230489e80000",
+  "sequencerFeeVaultMinimumWithdrawalAmount": "0x8ac7230489e80000",
+  
+  "baseFeeVaultWithdrawalNetwork": 0,
+  "l1FeeVaultWithdrawalNetwork": 1,
+  "sequencerFeeVaultWithdrawalNetwork": 1,
+  
+  "l1StandardBridgeProxy": "0x4200000000000000000000000000000000090f8",
+  "l1CrossDomainMessengerProxy": "0x4200000000000000000000000000000000090f9",
+  "l1ERC721BridgeProxy": "0x4200000000000000000000000000000000090a0",
+  "systemConfigProxy": "0x4200000000000000000000000000000000090a1",
+  "optimismPortalProxy": "0x4200000000000000000000000000000000090a2",
+  
+  "proxyAdminOwner": "NEEDS_GENERATION",
+  "protocolVersionsProxy": "0x0000000000000000000000000000000000000000",
+  
+  "gasPriceOracleBaseFeeScalar": 0,
+  "gasPriceOracleBlobBaseFeeScalar": 0,
+  "gasPriceOracleOperatorFeeScalar": 0,
+  "gasPriceOracleOperatorFeeConstant": 0,
+  "gasPriceOracleOverhead": 2100,
+  "gasPriceOracleScalar": 1000000,
+  
+  "enableGovernance": false,
+  "deploymentWaitConfirmations": 1,
+  
+  "eip1559Denominator": 50,
+  "eip1559DenominatorCanyon": 250,
+  "eip1559Elasticity": 10,
+  
+  "fundDevAccounts": true,
+  
+  "faultGameAbsolutePrestate": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "faultGameMaxDepth": 63,
+  "faultGameClockExtension": 10800,
+  "faultGameMaxClockDuration": 302400,
+  "faultGameGenesisBlock": 0,
+  "faultGameGenesisOutputRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "faultGameSplitDepth": 0,
+  "faultGameWithdrawalDelay": 604800,
+  
+  "preimageOracleMinProposalSize": 1800000,
+  "preimageOracleChallengePeriod": 86400,
+  
+  "systemConfigStartBlock": 0,
+  "requiredProtocolVersion": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "recommendedProtocolVersion": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  
+  "proofMaturityDelaySeconds": 12,
+  "disputeGameFinalityDelaySeconds": 6,
+  "respectedGameType": 0,
+  
+  "useCustomGasToken": false,
+  "useFaultProofs": false,
+  "useAltDA": false,
+  
+  "daBondSize": 0,
+  "daCommitmentType": "KeccakCommitment",
+  "daChallengeProxy": "0x0000000000000000000000000000000000000000",
+  "daChallengeWindow": 0,
+  "daResolveWindow": 0,
+  "daResolverRefundPercentage": 0
+}
