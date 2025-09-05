@@ -332,7 +332,7 @@ contract L1Block_SetL1BlockValuesJovian_Test is L1Block_TestInit {
         bytes32 batcherHash,
         uint32 operatorFeeScalar,
         uint64 operatorFeeConstant,
-        uint32 daFootprintGasScalar
+        uint16 daFootprintGasScalar
     )
         external
     {
@@ -395,7 +395,7 @@ contract L1Block_SetL1BlockValuesJovian_Test is L1Block_TestInit {
             bytes32(type(uint256).max),
             type(uint32).max,
             type(uint64).max,
-            type(uint32).max
+            type(uint16).max
         );
 
         vm.prank(depositor);

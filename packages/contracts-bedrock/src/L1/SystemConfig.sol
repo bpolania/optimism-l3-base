@@ -132,7 +132,7 @@ contract SystemConfig is ProxyAdminOwnedBase, OwnableUpgradeable, Reinitializabl
     uint64 public operatorFeeConstant;
 
     // @notice The DA footprint gas scalar.
-    uint32 public daFootprintGasScalar;
+    uint16 public daFootprintGasScalar;
 
     /// @notice The L2 chain ID that this SystemConfig configures.
     uint256 public l2ChainId;
@@ -452,11 +452,11 @@ contract SystemConfig is ProxyAdminOwnedBase, OwnableUpgradeable, Reinitializabl
         emit ConfigUpdate(VERSION, UpdateType.OPERATOR_FEE_PARAMS, data);
     }
 
-    function setDAFootprintGasScalar(uint32 _daFootprintGasScalar) external onlyOwner {
+    function setDAFootprintGasScalar(uint16 _daFootprintGasScalar) external onlyOwner {
         _setDAFootprintGasScalar(_daFootprintGasScalar);
     }
 
-    function _setDAFootprintGasScalar(uint32 _dAFootprintGasScalar) internal {
+    function _setDAFootprintGasScalar(uint16 _dAFootprintGasScalar) internal {
         daFootprintGasScalar = _dAFootprintGasScalar;
 
         bytes memory data = abi.encode(_dAFootprintGasScalar);

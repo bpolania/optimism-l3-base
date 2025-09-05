@@ -612,7 +612,7 @@ type SystemConfig struct {
 	// OperatorFeeParams identifies the operator fee parameters.
 	OperatorFeeParams Bytes32 `json:"operatorFeeParams"`
 	// DAFootprintGasScalar identifies the DA footprint gas scalar.
-	DAFootprintGasScalar uint32 `json:"daFootprintGasScalar"`
+	DAFootprintGasScalar uint16 `json:"daFootprintGasScalar"`
 	// More fields can be added for future SystemConfig versions.
 
 	// MarshalPreHolocene indicates whether or not this struct should be

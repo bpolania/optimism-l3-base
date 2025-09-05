@@ -718,7 +718,7 @@ type L2InitializationConfig struct {
 	UpgradeScheduleDeployConfig
 	L2CoreDeployConfig
 	AltDADeployConfig
-	DAFootprintGasScalar uint32 `json:"daFootprintGasScalar"`
+	DAFootprintGasScalar uint16 `json:"daFootprintGasScalar"`
 }
 
 func (d *L2InitializationConfig) Check(log log.Logger) error {

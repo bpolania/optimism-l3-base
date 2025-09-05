@@ -66,7 +66,7 @@ contract L1Block is ISemver {
     uint160 private spacer;
 
     /// @notice The DA footprint gas scalar.
-    uint32 public daFootprintGasScalar;
+    uint16 public daFootprintGasScalar;
 
     /// @custom:semver 1.7.0
     function version() public pure virtual returns (string memory) {
@@ -258,7 +258,7 @@ contract L1Block is ISemver {
         _setL1BlockValuesIsthmus();
         assembly {
             // daFootprintGasScalar (uint32)
-            sstore(daFootprintGasScalar.slot, shr(224, calldataload(176)))
+            sstore(daFootprintGasScalar.slot, shr(240, calldataload(176)))
         }
     }
 }

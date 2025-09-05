@@ -254,7 +254,7 @@ library Encoding {
         bytes32 _batcherHash,
         uint32 _operatorFeeScalar,
         uint64 _operatorFeeConstant,
-        uint32 _daFootprintGasScalar
+        uint16 _daFootprintGasScalar
     )
         internal
         pure

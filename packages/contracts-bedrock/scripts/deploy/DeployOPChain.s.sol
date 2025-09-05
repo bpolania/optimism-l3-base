@@ -59,7 +59,7 @@ contract DeployOPChainInput is BaseDeployIO {
     uint32 internal _operatorFeeScalar;
     uint64 internal _operatorFeeConstant;
 
-    uint32 internal _daFootprintGasScalar;
+    uint16 internal _daFootprintGasScalar;
 
     function set(bytes4 _sel, address _addr) public {
         require(_addr != address(0), "DeployOPChainInput: cannot set zero address");
@@ -98,7 +98,7 @@ contract DeployOPChainInput is BaseDeployIO {
         } else if (_sel == this.operatorFeeConstant.selector) {
             _operatorFeeConstant = SafeCast.toUint64(_value);
         } else if (_sel == this.daFootprintGasScalar.selector) {
-            _daFootprintGasScalar = SafeCast.toUint32(_value);
+            _daFootprintGasScalar = SafeCast.toUint16(_value);
         } else {
             revert("DeployOPChainInput: unknown selector");
         }
@@ -231,7 +231,7 @@ contract DeployOPChainInput is BaseDeployIO {
         return _operatorFeeConstant;
     }
 
-    function daFootprintGasScalar() public view returns (uint32) {
+    function daFootprintGasScalar() public view returns (uint16) {
         return _daFootprintGasScalar;
     }
 }

@@ -67,7 +67,7 @@ type L1BlockInfo struct {
 	OperatorFeeScalar   uint32 // added by Isthmus upgrade
 	OperatorFeeConstant uint64 // added by Isthmus upgrade
 
-	DAFootprintGasScalar uint32 // added by Jovian upgrade
+	DAFootprintGasScalar uint16 // added by Jovian upgrade
 }
 
 // Bedrock Binary Format
@@ -395,7 +395,7 @@ func (info *L1BlockInfo) unmarshalBinaryIsthmus(data []byte) error {
 // | 32      | BatcherHash              |
 // | 4       | OperatorFeeScalar        |
 // | 8       | OperatorFeeConstant      |
-// | 4       | DAFootprintGasScalar     |
+// | 2       | DAFootprintGasScalar     |
 // +---------+--------------------------+
 
 func (info *L1BlockInfo) marshalBinaryJovian() ([]byte, error) {

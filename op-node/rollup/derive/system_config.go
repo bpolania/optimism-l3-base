@@ -182,7 +182,7 @@ func ProcessSystemConfigUpdateLogEvent(destSysCfg *eth.SystemConfig, ev *types.L
 		if length, err := solabi.ReadUint64(reader); err != nil || length != 32 {
 			return NewCriticalError(errors.New("invalid length field"))
 		}
-		daFootprintGasScalar, err := solabi.ReadUint32(reader)
+		daFootprintGasScalar, err := solabi.ReadUint16(reader)
 		if err != nil {
 			return NewCriticalError(errors.New("could not read da footprint gas scalar"))
 		}
