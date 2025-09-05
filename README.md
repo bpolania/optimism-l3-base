@@ -1,134 +1,170 @@
+# Optimism L3 on Base Sepolia
+
 <div align="center">
   <br />
-  <br />
-  <a href="https://optimism.io"><img alt="Optimism" src="https://raw.githubusercontent.com/ethereum-optimism/brand-kit/main/assets/svg/OPTIMISM-R.svg" width=600></a>
-  <br />
-  <h3><a href="https://optimism.io">Optimism</a> is Ethereum, scaled.</h3>
+  <h2>🚀 L3 Rollup Stack for Base Sepolia</h2>
+  <p>Deploy Layer 3 rollups that settle to Base instead of Ethereum</p>
   <br />
 </div>
 
-**Table of Contents**
+> **Fork Notice**: This is a fork of [ethereum-optimism/optimism](https://github.com/ethereum-optimism/optimism) modified to support L3 deployments on Base Sepolia. The L3 modifications are maintained in the `l3-base-sepolia` branch.
 
-<!--TOC-->
+## What is this?
 
-- [What is Optimism?](#what-is-optimism)
-- [Documentation](#documentation)
-- [Specification](#specification)
-- [Community](#community)
-- [Contributing](#contributing)
-- [Security Policy and Vulnerability Reporting](#security-policy-and-vulnerability-reporting)
-- [Directory Structure](#directory-structure)
-- [Development and Release Process](#development-and-release-process)
-  - [Overview](#overview)
-  - [Production Releases](#production-releases)
-  - [Development branch](#development-branch)
-- [License](#license)
+This repository contains a modified version of the Optimism monorepo that enables deploying **Layer 3 (L3) rollups** that settle to Base Sepolia (L2) instead of Ethereum (L1). This demonstrates the modular nature of the OP Stack and enables building scalable chain hierarchies.
 
-<!--TOC-->
+### Key Modifications
 
-## What is Optimism?
+- **L1 Target**: Base Sepolia (Chain ID: 84532) instead of Ethereum
+- **L3 Chain ID**: 90210 (configurable)
+- **Settlement**: L3 → Base Sepolia → Ethereum Sepolia
+- **Full OP Stack**: Includes op-node, op-batcher, op-proposer with L3 support
 
-[Optimism](https://www.optimism.io/) is a project dedicated to scaling Ethereum's technology and expanding its ability to coordinate people from across the world to build effective decentralized economies and governance systems. The [Optimism Collective](https://www.optimism.io/vision) builds open-source software that powers scalable blockchains and aims to address key governance and economic challenges in the wider Ethereum ecosystem. Optimism operates on the principle of **impact=profit**, the idea that individuals who positively impact the Collective should be proportionally rewarded with profit. **Change the incentives and you change the world.**
+## Quick Start
 
-In this repository you'll find numerous core components of the OP Stack, the decentralized software stack maintained by the Optimism Collective that powers Optimism and forms the backbone of blockchains like [OP Mainnet](https://explorer.optimism.io/) and [Base](https://base.org). The OP Stack is designed to be aggressively open-source — you are welcome to explore, modify, and extend this code.
+### Prerequisites
+
+- Git, Go (v1.21+), Node.js (v20+), pnpm (v8+)
+- Foundry, Make, jq
+- Base Sepolia ETH for deployment
+
+### Deploy Your L3
+
+1. **Navigate to deployment directory**:
+   ```bash
+   cd l3-base-deployment/
+   ```
+
+2. **Generate wallets**:
+   ```bash
+   ./generate-wallets.sh
+   ```
+
+3. **Fund wallets** with Base Sepolia ETH (not regular Sepolia!)
+
+4. **Run deployment**:
+   ```bash
+   ./deploy-l3-to-base.sh full
+   ```
+
+For detailed instructions, see [l3-base-deployment/README.md](./l3-base-deployment/README.md)
+
+## Repository Structure
+
+```
+optimism-l3-base/
+├── l3-base-deployment/         # L3-specific deployment files
+│   ├── deploy-l3-to-base.sh   # Main deployment script
+│   ├── l3-deploy-config.json  # L3 configuration
+│   ├── generate-wallets.sh    # Wallet generation
+│   ├── patch-op-geth.sh       # op-geth compatibility patches
+│   └── README.md              # Detailed L3 documentation
+├── op-node/                    # Consensus client (L3 compatible)
+├── op-batcher/                 # Batch submitter (targets Base)
+├── op-proposer/                # Output proposer (targets Base)
+└── packages/                   # Smart contracts and packages
+```
+
+## L3 Architecture
+
+```
+Ethereum Sepolia (L1)
+    ↓
+Base Sepolia (L2) ← Your L3 settles here
+    ↓
+Your L3 Chain (Chain ID: 90210)
+```
+
+## Key Differences from Standard OP Stack
+
+| Component | Standard L2 | This L3 |
+|-----------|------------|---------|
+| Settlement Layer | Ethereum | Base Sepolia |
+| L1 Chain ID | 1 or 11155111 | 84532 |
+| L1 RPC | Ethereum RPC | https://sepolia.base.org |
+| Data Availability | Ethereum blobs | Base transactions |
+| Gas Costs | ETH L1 fees | Base L2 fees |
+
+## Configuration
+
+The L3 configuration is in `l3-base-deployment/l3-deploy-config.json`:
+
+- **L1 (Base Sepolia)**: Chain ID 84532
+- **L3**: Chain ID 90210 (configurable)
+- **Block Time**: 2 seconds
+- **Sequencer Window**: 3600 blocks
+
+## Companion Repository
+
+This repository works with [op-geth-l3](https://github.com/bpolania/op-geth-l3), which contains the execution client modifications for L3 support.
 
 ## Documentation
 
-- If you want to build on top of OP Mainnet, refer to the [Optimism Documentation](https://docs.optimism.io)
-- If you want to build your own OP Stack based blockchain, refer to the [OP Stack Guide](https://docs.optimism.io/stack/getting-started) and make sure to understand this repository's [Development and Release Process](#development-and-release-process)
+- [L3 Deployment Guide](./l3-base-deployment/README.md)
+- [Forking Strategy](./l3-base-deployment/FORKING_STRATEGY.md)
+- [op-geth Patches](./l3-base-deployment/op-geth-l3-patches.md)
+- [Original Optimism Docs](https://docs.optimism.io)
+- [Base Documentation](https://docs.base.org)
 
-## Specification
+## Maintaining This Fork
 
-Detailed specifications for the OP Stack can be found within the [OP Stack Specs](https://github.com/ethereum-optimism/specs) repository.
+### Syncing with Upstream
 
-## Community
+```bash
+git fetch upstream
+git checkout l3-base-sepolia
+git rebase upstream/develop
+# Resolve conflicts preserving L3 modifications
+```
 
-General discussion happens most frequently on the [Optimism discord](https://discord.gg/optimism).
-Governance discussion can also be found on the [Optimism Governance Forum](https://gov.optimism.io/).
+### Branches
+
+- `l3-base-sepolia`: Main L3 development branch
+- `develop`: Upstream tracking (do not modify)
+
+## Status
+
+⚠️ **Experimental**: This is a proof of concept for L3 deployments. Not recommended for production use without thorough testing.
+
+### Working Features
+- ✅ L3 deployment scripts
+- ✅ Base Sepolia as L1 target
+- ✅ Contract deployment
+- ✅ Node initialization
+- ✅ Batch submission to Base
+
+### Known Limitations
+- Requires manual op-geth patching
+- No automatic cross-layer bridging UI
+- Limited tooling support for L3
 
 ## Contributing
 
-The OP Stack is a collaborative project. By collaborating on free, open software and shared standards, the Optimism Collective aims to prevent siloed software development and rapidly accelerate the development of the Ethereum ecosystem. Come contribute, build the future, and redefine power, together.
+To contribute L3-specific improvements:
 
-[CONTRIBUTING.md](./CONTRIBUTING.md) contains a detailed explanation of the contributing process for this repository. Make sure to use the [Developer Quick Start](./CONTRIBUTING.md#development-quick-start) to properly set up your development environment.
+1. Fork this repository
+2. Create a feature branch from `l3-base-sepolia`
+3. Make your changes
+4. Submit a PR to the `l3-base-sepolia` branch
 
-[Good First Issues](https://github.com/ethereum-optimism/optimism/issues?q=is:open+is:issue+label:D-good-first-issue) are a great place to look for tasks to tackle if you're not sure where to start, and see [CONTRIBUTING.md](./CONTRIBUTING.md) for info on larger projects.
+For upstream OP Stack contributions, contribute to [ethereum-optimism/optimism](https://github.com/ethereum-optimism/optimism).
 
-## Security Policy and Vulnerability Reporting
+## Support
 
-Please refer to the canonical [Security Policy](https://github.com/ethereum-optimism/.github/blob/master/SECURITY.md) document for detailed information about how to report vulnerabilities in this codebase.
-Bounty hunters are encouraged to check out the [Optimism Immunefi bug bounty program](https://immunefi.com/bounty/optimism/).
-The Optimism Immunefi program offers up to $2,000,042 for in-scope critical vulnerabilities.
-
-## Directory Structure
-
-<pre>
-├── <a href="./docs">docs</a>: A collection of documents including audits and post-mortems
-├── <a href="./kurtosis-devnet">kurtosis-devnet</a>: OP-Stack Kurtosis devnet
-├── <a href="./op-batcher">op-batcher</a>: L2-Batch Submitter, submits bundles of batches to L1
-├── <a href="./op-chain-ops">op-chain-ops</a>: State surgery utilities
-├── <a href="./op-challenger">op-challenger</a>: Dispute game challenge agent
-├── <a href="./op-e2e">op-e2e</a>: End-to-End testing of all bedrock components in Go
-├── <a href="./op-node">op-node</a>: rollup consensus-layer client
-├── <a href="./op-preimage">op-preimage</a>: Go bindings for Preimage Oracle
-├── <a href="./op-program">op-program</a>: Fault proof program
-├── <a href="./op-proposer">op-proposer</a>: L2-Output Submitter, submits proposals to L1
-├── <a href="./op-service">op-service</a>: Common codebase utilities
-├── <a href="./op-wheel">op-wheel</a>: Database utilities
-├── <a href="./ops">ops</a>: Various operational packages
-├── <a href="./packages">packages</a>
-│   ├── <a href="./packages/contracts-bedrock">contracts-bedrock</a>: OP Stack smart contracts
-├── <a href="./.semgrep">semgrep</a>: Semgrep rules and tests
-</pre>
-
-## Development and Release Process
-
-### Overview
-
-Please read this section carefully if you're planning to fork or make frequent PRs into this repository.
-
-### Production Releases
-
-Production releases are always tags, versioned as `<component-name>/v<semver>`.
-For example, an `op-node` release might be versioned as `op-node/v1.1.2`, and  smart contract releases might be versioned as `op-contracts/v1.0.0`.
-Release candidates are versioned in the format `op-node/v1.1.2-rc.1`.
-We always start with `rc.1` rather than `rc`.
-
-For contract releases, refer to the GitHub release notes for a given release which will list the specific contracts being released. Not all contracts are considered production ready within a release and many are under active development.
-
-Tags of the form `v<semver>`, such as `v1.1.4`, indicate releases of all Go code only, and **DO NOT** include smart contracts.
-This naming scheme is required by Golang.
-In the above list, this means these `v<semver>` releases contain all `op-*` components and exclude all `contracts-*` components.
-
-`op-geth` embeds upstream geth’s version inside its own version as follows: `vMAJOR.GETH_MAJOR GETH_MINOR GETH_PATCH.PATCH`.
-Basically, geth’s version is our minor version.
-For example if geth is at `v1.12.0`, the corresponding op-geth version would be `v1.101200.0`.
-Note that we pad out to three characters for the geth minor version and two characters for the geth patch version.
-Since we cannot left-pad with zeroes, the geth major version is not padded.
-
-See the [Node Software Releases](https://docs.optimism.io/builders/node-operators/releases) page of the documentation for more information about releases for the latest node components.
-
-The full set of components that have releases are:
-
-- `op-batcher`
-- `op-contracts`
-- `op-challenger`
-- `op-node`
-- `op-proposer`
-
-All other components and packages should be considered development components only and do not have releases.
-
-### Development branch
-
-The primary development branch is [`develop`](https://github.com/ethereum-optimism/optimism/tree/develop/).
-`develop` contains the most up-to-date software that remains backwards compatible with the latest experimental [network deployments](https://docs.optimism.io/chain/networks).
-If you're making a backwards compatible change, please direct your pull request towards `develop`.
-
-**Changes to contracts within `packages/contracts-bedrock/src` are usually NOT considered backwards compatible.**
-Some exceptions to this rule exist for cases in which we absolutely must deploy some new contract after a tag has already been fully deployed.
-If you're changing or adding a contract and you're unsure about which branch to make a PR into, default to using a feature branch.
-Feature branches are typically used when there are conflicts between 2 projects touching the same code, to avoid conflicts from merging both into `develop`.
+- **L3 Issues**: [Open an issue](https://github.com/bpolania/optimism-l3-base/issues) in this repo
+- **OP Stack Issues**: [Optimism GitHub](https://github.com/ethereum-optimism/optimism/issues)
+- **Discord**: [Optimism Discord](https://discord.gg/optimism)
 
 ## License
 
-All other files within this repository are licensed under the [MIT License](https://github.com/ethereum-optimism/optimism/blob/master/LICENSE) unless stated otherwise.
+MIT License - See [LICENSE](./LICENSE) file
+
+## Acknowledgments
+
+- Original OP Stack by [Optimism Foundation](https://optimism.io)
+- Base network by [Coinbase](https://base.org)
+- L3 concept inspired by the modular blockchain thesis
+
+---
+
+**Note**: This is an experimental fork for L3 research and development. For production L2 deployments, use the [official Optimism repository](https://github.com/ethereum-optimism/optimism).
