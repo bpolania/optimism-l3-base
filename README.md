@@ -124,7 +124,28 @@ git rebase upstream/develop
 
 ## Status
 
-⚠️ **Experimental**: This is a proof of concept for L3 deployments. Not recommended for production use without thorough testing.
+⚠️ **Experimental**: This is a proof of concept for L3 deployments. **NOT PRODUCTION READY**.
+
+### Why Experimental?
+
+**Fundamental L3 Limitations** (true even on Base mainnet):
+- **Economic inefficiency**: Double settlement costs (L3→Base + Base→Ethereum)
+- **14+ day withdrawals**: Must wait for both Base→ETH and L3→Base finality
+- **Security dilution**: L3 inherits Base's security, not Ethereum's directly
+- **No tooling support**: Wallets, explorers, bridges don't understand L3s
+- **Bridge complexity**: Users must navigate ETH → Base → L3
+
+**Our Implementation Risks** (specific to this fork):
+- **Unaudited code**: Critical modifications to op-geth and op-node
+- **Untested patches**: Manual patching process for L3 compatibility
+- **Experimental configs**: Custom superchain configurations not battle-tested
+- **No production validation**: Never deployed in production environment
+
+**Base-Specific Considerations**:
+- Base Sepolia is a testnet (less reliable than mainnet)
+- Base mainnet would be more stable but still has L3 limitations
+- Cascade risk exists even with Base's high reliability
+- You depend on Coinbase's infrastructure
 
 ### Working Features
 - ✅ L3 deployment scripts
@@ -133,10 +154,27 @@ git rebase upstream/develop
 - ✅ Node initialization
 - ✅ Batch submission to Base
 
-### Known Limitations
-- Requires manual op-geth patching
-- No automatic cross-layer bridging UI
-- Limited tooling support for L3
+### Known Issues
+- 🔴 **No security audit** - Critical for production
+- 🟡 **Manual op-geth patching** - Error-prone process
+- 🟡 **No native L3 bridge UI** - Users must manually bridge
+- 🟡 **Limited tooling** - Explorers/wallets don't recognize L3
+- 🟡 **Reorg handling** - Base reorgs cascade to L3
+- 🟡 **Performance overhead** - Additional settlement layer latency
+
+## When L3 on Base Might Make Sense
+
+Despite limitations, L3 on Base could be useful for:
+
+- **Gaming chains**: Need app-specific rules, can tolerate longer finality
+- **Enterprise testing**: Private networks for experimentation
+- **Ultra-low cost apps**: Where security can be traded for cost savings
+- **Regulatory isolation**: Specific compliance requirements
+
+**NOT recommended for**:
+- DeFi protocols (security too weak)
+- High-value transactions (long finality)
+- Production systems (too experimental)
 
 ## Contributing
 
